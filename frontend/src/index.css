@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+    font-feature-settings: "kern";
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+  /* refined scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.slate.300') transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-slate-200/80 rounded-2xl shadow-sm
+           transition-all duration-200;
+  }
+  .card-hover {
+    @apply hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium
+           transition-all duration-150 active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500
+           focus-visible:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-600 text-white shadow-sm shadow-brand-600/25
+           hover:bg-brand-700 hover:shadow-md hover:shadow-brand-600/30;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white border border-slate-300 text-slate-700
+           hover:bg-slate-50 hover:border-slate-400;
+  }
+
+  .btn-danger {
+    @apply btn bg-white border border-red-200 text-red-600
+           hover:bg-red-50 hover:border-red-300;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-slate-300 px-3 py-2 text-sm
+           placeholder:text-slate-400 transition-shadow transition-colors duration-150
+           focus:outline-none focus:ring-2 focus:ring-brand-500/60 focus:border-brand-500 bg-white;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-slate-600 mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
+           tracking-wide;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold tracking-tight text-slate-900;
+  }
+  .page-subtitle {
+    @apply mt-1 text-sm text-slate-500;
+  }
+}
+
+/* ------------------------------------------------ animations & utilities */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.35s ease-out both;
+}
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out both;
+}
+.animate-item {
+  animation: fade-in-up 0.35s ease-out both;
+}
+/* stagger children: usage <div class="stagger-children"> */
+.stagger-children > * {
+  animation: fade-in-up 0.4s ease-out both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.14s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.18s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.22s; }
+
+.typing-dot {
+  display: inline-block;
+  animation: typing-dot 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* evidence highlight */
+mark.evidence {
+  @apply bg-yellow-200 rounded px-0.5 shadow-sm;
+}
+
+/* markdown evidence viewer */
+.md h1 { @apply text-xl font-bold mt-4 mb-2; }
+.md h2 { @apply text-lg font-semibold mt-4 mb-2; }
+.md h3 { @apply text-base font-semibold mt-4 mb-1; }
+.md p  { @apply mb-2 leading-relaxed; }
+.md table { @apply w-full text-sm border-collapse my-3; }
+.md th { @apply border border-slate-200 bg-slate-100 px-2 py-1 text-left; }
+.md td { @apply border border-slate-200 px-2 py-1; }
+.md li { @apply ml-5 list-disc; }
+
+/* formal, subtle grid backdrop for hero/login surfaces */
+.surface-grid {
+  background-image:
+    linear-gradient(to right, theme('colors.slate.200') 1px, transparent 1px),
+    linear-gradient(to bottom, theme('colors.slate.200') 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 35%, transparent 100%);
+}

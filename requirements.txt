@@ -1,0 +1,3 @@
+pytest
+# For the backend (install when running the full-stack app):
+# pip install -r backend/requirements.txt
